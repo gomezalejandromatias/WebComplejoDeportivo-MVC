@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using AspNetCoreGeneratedDocument;
 using WebComplejoDeportivo_MCV.Models.ViewModels;
 using Microsoft.Identity.Client.NativeInterop;
+using Microsoft.EntityFrameworkCore;
+using System.Runtime.CompilerServices;
 
 
 
@@ -30,7 +32,7 @@ namespace WebComplejoDeportivo_MCV.Controllers
 
 
         // GET: UsuarioController
-        public ActionResult Index()
+        public  ActionResult Index()
         {
 
             ViewBag.Roles = new SelectList(_complejoDbContext.Roles,"Id", "Nombre");
@@ -42,10 +44,27 @@ namespace WebComplejoDeportivo_MCV.Controllers
 
         }
 
-        // GET: UsuarioController/Details/5
-        public ActionResult Details(int id)
+        public async Task<ActionResult> ListaUsuario()
         {
+
+
+
+            var usuario = await _usermanager.Users.Include(u=>u.Rol).Include(u=>u.Complejo).Where(u => u.Rol.Nombre == "Admin" || u.Rol.Nombre == "Empleado").ToListAsync();
+
+           
+
+
+
+            return View(usuario);
+
+        }
+
+        // GET: UsuarioController/Details/5
+        public async Task<ActionResult> Details()
+        {
+
             return View();
+
         }
 
         [HttpPost]
