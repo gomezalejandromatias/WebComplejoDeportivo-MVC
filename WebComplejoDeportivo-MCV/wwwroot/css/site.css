@@ -30,8 +30,6 @@ body {
     text-align: start;
 }
 
-
-
 /*ESTO PERTENECE A LA PAGINA LAYOUT*/
 
 /* =========================================================
@@ -43,7 +41,6 @@ body {
     color: #f5f5f5;
 }
 
-
 /* =========================================================
    LOGO / NOMBRE "MI CANCHA"
    Separa un poco las letras para darle más presencia
@@ -51,7 +48,6 @@ body {
 .navbar-brand {
     letter-spacing: 1px;
 }
-
 
 /* =========================================================
    LINKS DEL MENÚ
@@ -64,7 +60,6 @@ body {
     margin-left: 10px;
 }
 
-
     /* =========================================================
    LINKS DEL MENÚ CUANDO PASAMOS EL MOUSE
    Cambia de gris a blanco
@@ -72,7 +67,6 @@ body {
     .nav-link:hover {
         color: #fff !important;
     }
-
 
 /* =========================================================
    CONTENIDO PRINCIPAL
@@ -83,7 +77,6 @@ main {
     min-height: 80vh;
 }
 
-
 /* =========================================================
    PIE DE PÁGINA / FOOTER
    Le damos un negro un poco más fuerte que al body
@@ -92,15 +85,9 @@ footer {
     background-color: #080808;
 }
 
-
-
 /* =========================================================
-   MENU ACTUZALIZADO / PAGINA MENU
-   
+   MENU ACTUALIZADO / PAGINA MENU
    ========================================================= */
-
-
-
 
 .home-deportivo {
     font-family: 'Segoe UI', sans-serif;
@@ -288,7 +275,6 @@ footer {
     }
 }
 
-
 /*VISTA DE CREAR USUARIO EN CARPETA ROLS DE VIEWS*/
 .rol-container {
     min-height: 75vh;
@@ -451,7 +437,6 @@ footer {
     =================================================================
 */
 
-
 .usuario-container {
     max-width: 680px;
     margin: 45px auto;
@@ -514,11 +499,5 @@ footer {
         padding: 12px 25px;
         border-radius: 8px;
         font-weight: 600;
+        cursor: pointer;
     }
-
-    .usuario-botones a {
-        color: white;
-        padding: 12px 20px;
-        text-decoration: none;
-    }
-
