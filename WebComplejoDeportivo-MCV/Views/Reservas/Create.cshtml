@@ -1,423 +1,328 @@
 @model WebComplejoDeportivo_MCV.Models.Reserva
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Reservar Cancha";
 }
 
-<h1>Create</h1>
+<div class="container my-5" style="max-width: 1000px;">
 
-<h4>Reserva</h4>
-<hr />
-<!-- CANCHA -->
-<div class="row">
+    <div class="mb-4">
+        <h1 class="fw-bold text-white">⚽ Reservar Cancha</h1>
+        <p class="text-secondary">Seguí los pasos para consultar disponibilidad y confirmar tu turno.</p>
+    </div>
 
-    @foreach (var cancha in ViewBag.Canchas)
-    {
-        <div class="col-md-4 mb-4">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
 
-            <div class="card h-100 shadow-sm">
+    <form asp-action="Create" method="post" id="formReserva">
 
-                <!-- FOTO -->
-                <img src="@cancha.FotoUrl"
-                     class="card-img-top"
-                     style="height: 200px; object-fit: cover;"
-                     alt="@cancha.Nombre">
+        <!-- PASO 1: CANCHA -->
+        <h4 class="fw-bold text-white mb-3">1. Elegí la cancha</h4>
+        <div class="row">
+            @foreach (var cancha in ViewBag.Canchas)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 bg-dark text-light border-secondary shadow">
+                        <img src="@(string.IsNullOrEmpty(cancha.FotoUrl) ? "/imagenes/default-cancha.jpg" : cancha.FotoUrl)"
+                             class="card-img-top"
+                             style="height: 180px; object-fit: cover;"
+                             alt="@cancha.Nombre">
 
-                <div class="card-body">
-
-                    <!-- NOMBRE -->
-                    <h5 class="card-title">
-                        @cancha.Nombre
-                    </h5>
-
-                    <!-- DESCRIPCIÓN -->
-                    <p class="card-text text-muted">
-                        @cancha.Descripcion
-                    </p>
-
-                    <!-- PRECIO -->
-                    <p class="fs-5 fw-bold">
-                        $@cancha.PrecioTurno
-                    </p>
-
-                    <!-- SELECCIONAR -->
-                    <input type="radio"
-                           asp-for="CanchaId"
-                           value="@cancha.Id"
-                           data-precio="@cancha.PrecioTurno"
-                           class="btn-check cancha-selector"
-                           id="cancha-@cancha.Id">
-
-                    <label class="btn btn-outline-primary w-100"
-                           for="cancha-@cancha.Id">
-                        Seleccionar cancha
-                    </label>
-
-                </div>
-
-            </div>
-
-        </div>
-    }
-
-</div>
-
-<!-- FECHA Y HORARIO -->
-<div class="card border-0 shadow-sm mt-4 rounded-4">
-
-    <div class="card-body p-4">
-
-        <!-- TÍTULO -->
-        <div class="mb-4">
-            <h4 class="fw-bold mb-1">
-                Elegí cuándo querés jugar
-            </h4>
-
-            <p class="text-muted mb-0">
-                Seleccioná primero una cancha para consultar su disponibilidad.
-            </p>
-        </div>
-
-
-        <!-- FECHA -->
-        <div class="mb-4">
-
-            <label asp-for="Fecha"
-                   class="form-label fw-bold">
-                Día de la reserva
-            </label>
-
-            <input asp-for="Fecha"
-                   type="date"
-                   id="fechaReserva"
-                   class="form-control form-control-lg"
-                   disabled />
-
-            <span asp-validation-for="Fecha"
-                  class="text-danger">
-            </span>
-
-        </div>
-
-
-        <!-- HORARIOS -->
-        <div class="mb-4">
-
-            <label class="form-label fw-bold fs-5">
-                Horarios disponibles
-            </label>
-
-            <p class="text-muted" id="mensajeHorario">
-                Seleccioná una cancha y un día para ver los horarios disponibles.
-            </p>
-
-            <div id="horariosDisponibles"
-                 class="p-3 bg-light rounded-3">
-
-                <div class="row g-2">
-
-                    @for (int hora = 8; hora <= 23; hora++)
-                    {
-                        var horaInicio = $"{hora:D2}:00";
-
-                        var horaFin = hora == 23
-                            ? "00:00"
-                            : $"{hora + 1:D2}:00";
-
-                        <div class="col-6 col-md-3">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold text-white">@cancha.Nombre</h5>
+                            <p class="card-text text-secondary small flex-grow-1">@cancha.Descripcion</p>
+                            <p class="fs-4 fw-bold text-success mb-3">$@cancha.PrecioTurno.ToString("N0")</p>
 
                             <input type="radio"
-                                   class="btn-check horario"
-                                   name="HoraInicio"
-                                   id="hora-@hora"
-                                   value="@horaInicio"
-                                   data-hora-fin="@horaFin"
-                                   disabled />
+                                   asp-for="CanchaId"
+                                   value="@cancha.Id"
+                                   data-precio="@cancha.PrecioTurno"
+                                   class="btn-check cancha-selector"
+                                   id="cancha-@cancha.Id" required>
 
-                            <label class="btn btn-outline-success w-100 py-2"
-                                   for="hora-@hora">
-
-                                <strong>@horaInicio</strong>
-
-                                <small class="d-block">
-                                    a @horaFin
-                                </small>
-
+                            <label class="btn btn-outline-success w-100 fw-semibold" for="cancha-@cancha.Id">
+                                Seleccionar cancha
                             </label>
-
                         </div>
-                    }
+                    </div>
+                </div>
+            }
+        </div>
 
+        <!-- PASO 2: FECHA Y HORARIO -->
+        <div class="card bg-dark text-light border-secondary shadow mt-3 rounded-4">
+            <div class="card-body p-4">
+
+                <h4 class="fw-bold mb-1">2. Elegí cuándo querés jugar</h4>
+                <p class="text-secondary mb-4">Seleccioná primero una cancha para consultar su disponibilidad en tiempo real.</p>
+
+                <!-- FECHA -->
+                <div class="mb-4" style="max-width: 350px;">
+                    <label asp-for="Fecha" class="form-label fw-bold">Día de la reserva</label>
+                    <input asp-for="Fecha"
+                           type="date"
+                           id="fechaReserva"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.AddDays(60).ToString("yyyy-MM-dd")"
+                           class="form-control form-control-lg bg-black text-white border-secondary"
+                           required />
+                    <span asp-validation-for="Fecha" class="text-danger"></span>
+                    <div id="errorFecha" class="text-danger fw-semibold mt-2 d-none"></div>
                 </div>
 
-                <!-- Este es el que manda HoraFin al Controller -->
-                <input type="hidden"
-                       name="HoraFin"
-                       id="horaFin" />
+                <!-- HORARIOS -->
+                <div class="mb-2">
+                    <label class="form-label fw-bold fs-5">Horarios disponibles</label>
+                    <p class="text-secondary" id="mensajeHorario">
+                        Seleccioná una cancha y un día para ver los turnos libres.
+                    </p>
+
+                    <div id="horariosDisponibles" class="p-3 bg-black rounded-3 border border-secondary">
+                        <div class="row g-2">
+                            @for (int hora = 8; hora <= 23; hora++)
+                            {
+                                var horaInicio = $"{hora:D2}:00";
+                                var horaFin = hora == 23 ? "00:00" : $"{hora + 1:D2}:00";
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio"
+                                           class="btn-check horario"
+                                           name="HoraInicio"
+                                           id="hora-@hora"
+                                           value="@horaInicio"
+                                           data-hora="@hora"
+                                           data-hora-fin="@horaFin"
+                                           disabled required />
+
+                                    <label class="btn btn-outline-success w-100 py-2 label-horario"
+                                           id="label-hora-@hora"
+                                           for="hora-@hora">
+                                        <strong>@horaInicio</strong>
+                                        <small class="d-block estado-texto">a @horaFin</small>
+                                    </label>
+                                </div>
+                            }
+                        </div>
+
+                        <input type="hidden" name="HoraFin" id="horaFin" />
+                    </div>
+                    <span asp-validation-for="HoraInicio" class="text-danger"></span>
+                </div>
 
             </div>
-
-            <span asp-validation-for="HoraInicio"
-                  class="text-danger">
-            </span>
-
         </div>
 
-    </div> <!-- CIERRA card-body -->
+        <!-- PASO 3: MONTO DE LA RESERVA -->
+        <div class="card bg-dark text-light border-secondary shadow mt-4 rounded-4">
+            <div class="card-body p-4">
 
-</div> <!-- CIERRA card -->
+                <h4 class="fw-bold mb-1">3. Monto de la reserva</h4>
+                <p class="text-secondary mb-4">Elegí cuánto querés abonar ahora.</p>
 
-<!-- MONTO DE LA RESERVA -->
-<div class="card border-0 shadow-sm mt-4 rounded-4">
-
-    <div class="card-body p-4">
-
-        <h4 class="fw-bold mb-1">
-            Monto de la reserva
-        </h4>
-
-        <p class="text-muted mb-4">
-            Elegí cuánto querés abonar.
-        </p>
-
-        <div class="row g-3">
-
-            <!-- 50% -->
-            <div class="col-md-6">
-
-                <input type="radio"
-                       class="btn-check monto-reserva"
-                       name="PorcentajePago"
-                       id="pago50"
-                       value="50"
-                       disabled>
-
-                <label class="btn btn-outline-primary w-100 p-4"
-                       for="pago50">
-
-                    <div class="fw-bold fs-5">
-                        Seña 50%
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input type="radio" class="btn-check monto-reserva" name="PorcentajePago" id="pago50" value="50" disabled required>
+                        <label class="btn btn-outline-primary w-100 p-4" for="pago50">
+                            <div class="fw-bold fs-5">Seña 50%</div>
+                            <div class="fs-3 fw-bold mt-2" id="precioMitad">$0</div>
+                            <small class="text-secondary">Pagás la mitad del turno</small>
+                        </label>
                     </div>
 
-                    <div class="fs-3 fw-bold mt-2"
-                         id="precioMitad">
-                        $0
+                    <div class="col-md-6">
+                        <input type="radio" class="btn-check monto-reserva" name="PorcentajePago" id="pagoTotal" value="100" disabled required>
+                        <label class="btn btn-outline-success w-100 p-4" for="pagoTotal">
+                            <div class="fw-bold fs-5">Pago total</div>
+                            <div class="fs-3 fw-bold mt-2" id="precioTotal">$0</div>
+                            <small class="text-secondary">Pagás el turno completo</small>
+                        </label>
                     </div>
-
-                    <small class="text-muted">
-                        Pagás la mitad del turno
-                    </small>
-
-                </label>
+                </div>
 
             </div>
-
-
-            <!-- 100% -->
-            <div class="col-md-6">
-
-                <input type="radio"
-                       class="btn-check monto-reserva"
-                       name="PorcentajePago"
-                       id="pagoTotal"
-                       value="100"
-                       disabled>
-
-                <label class="btn btn-outline-success w-100 p-4"
-                       for="pagoTotal">
-
-                    <div class="fw-bold fs-5">
-                        Pago total
-                    </div>
-
-                    <div class="fs-3 fw-bold mt-2"
-                         id="precioTotal">
-                        $0
-                    </div>
-
-                    <small class="text-muted">
-                        Pagás el turno completo
-                    </small>
-
-                </label>
-
-            </div>
-
         </div>
 
-    </div>
+        <!-- PASO 4: MÉTODO DE PAGO Y CONFIRMACIÓN -->
+        <div class="card bg-dark text-light border-secondary shadow mt-4 rounded-4">
+            <div class="card-body p-4">
 
+                <h4 class="fw-bold mb-1">4. Método de pago</h4>
+                <p class="text-secondary mb-4">Elegí cómo querés realizar el pago.</p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <input type="radio" class="btn-check metodo-pago" name="MetodoPago" id="pagoTransferencia" value="Transferencia" disabled required>
+                        <label class="btn btn-outline-primary w-100 p-4" for="pagoTransferencia">
+                            <div class="fw-bold fs-5">Transferencia bancaria</div>
+                            <small class="text-secondary d-block mt-1">Desde tu banco o billetera virtual.</small>
+                        </label>
+                    </div>
+
+                    <div class="col-md-6">
+                        <input type="radio" class="btn-check metodo-pago" name="MetodoPago" id="pagoTarjeta" value="Tarjeta" disabled required>
+                        <label class="btn btn-outline-success w-100 p-4" for="pagoTarjeta">
+                            <div class="fw-bold fs-5">Mercado Pago / Tarjeta</div>
+                            <small class="text-secondary d-block mt-1">Pago online inmediato.</small>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- OBSERVACIONES OPCIONALES -->
+                <div class="mb-4">
+                    <label asp-for="Observaciones" class="form-label text-secondary">Observaciones (opcional)</label>
+                    <input asp-for="Observaciones" class="form-control bg-black text-white border-secondary" placeholder="Ej: Necesitamos pecheras o pelota..." />
+                </div>
+
+                <!-- BOTÓN FINAL -->
+                <button type="submit" id="btnConfirmar" class="btn btn-danger btn-lg w-100 rounded-pill fw-bold py-3 shadow" disabled>
+                    ✅ Confirmar Reserva
+                </button>
+
+            </div>
+        </div>
+
+    </form>
 </div>
-
-<!-- MÉTODO DE PAGO -->
-<div class="card border-0 shadow-sm mt-4 rounded-4">
-
-    <div class="card-body p-4">
-
-        <h4 class="fw-bold mb-1">
-            Método de pago
-        </h4>
-
-        <p class="text-muted mb-4">
-            Elegí cómo querés realizar el pago de la reserva.
-        </p>
-
-        <div class="row g-3">
-
-            <!-- TRANSFERENCIA -->
-            <div class="col-md-6">
-
-                <input type="radio"
-                       class="btn-check metodo-pago"
-                       name="MetodoPago"
-                       id="pagoTransferencia"
-                       value="Transferencia"
-                       disabled>
-
-                <label class="btn btn-outline-primary w-100 p-4"
-                       for="pagoTransferencia">
-
-                    <div class="fw-bold fs-5">
-                        Transferencia
-                    </div>
-
-                    <div class="mt-2">
-                        Transferencia bancaria
-                    </div>
-
-                    <small class="text-muted d-block mt-2">
-                        Realizá el pago desde tu banco o billetera.
-                    </small>
-
-                </label>
-
-            </div>
-
-
-            <!-- TARJETA / PAGO ONLINE -->
-            <div class="col-md-6">
-
-                <input type="radio"
-                       class="btn-check metodo-pago"
-                       name="MetodoPago"
-                       id="pagoTarjeta"
-                       value="Tarjeta"
-                       disabled>
-
-                <label class="btn btn-outline-success w-100 p-4"
-                       for="pagoTarjeta">
-
-                    <div class="fw-bold fs-5">
-                        Tarjeta
-                    </div>
-
-                    <div class="mt-2">
-                        Pago online
-                    </div>
-
-                    <small class="text-muted d-block mt-2">
-                        Pagá de forma online para confirmar la reserva.
-                    </small>
-
-                </label>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-<!--METODOS DE JAVA SCRIPT -->
 
 <script>
+    const inputFecha = document.getElementById("fechaReserva");
+    if (inputFecha) {
+        inputFecha.disabled = false;
+    }
 
-    const canchas = document.querySelectorAll(".cancha-selector");
-    const fecha = document.getElementById("fechaReserva");
-    const horarios = document.querySelectorAll(".horario");
+    document.addEventListener("change", async function (e) {
+        const target = e.target;
 
-    // MONTOS
-    const montosReserva = document.querySelectorAll(".monto-reserva");
-    const precioMitad = document.getElementById("precioMitad");
-    const precioTotal = document.getElementById("precioTotal");
+        // 1. Selecciona cancha
+        if (target.classList.contains("cancha-selector")) {
+            if (inputFecha) inputFecha.disabled = false;
 
-    // MÉTODOS DE PAGO
-    const metodosPago = document.querySelectorAll(".metodo-pago");
+            const precio = parseFloat(target.dataset.precio) || 0;
+            const elMitad = document.getElementById("precioMitad");
+            const elTotal = document.getElementById("precioTotal");
 
+            if (elMitad) elMitad.textContent = "$" + (precio / 2).toLocaleString("es-AR");
+            if (elTotal) elTotal.textContent = "$" + precio.toLocaleString("es-AR");
 
-    // 1 - Selecciona cancha → habilita fecha + calcula precios
-    canchas.forEach(cancha => {
+            if (inputFecha && inputFecha.value) {
+                await actualizarHorarios();
+            }
+        }
 
-        cancha.addEventListener("change", function() {
+        // 2. Selecciona fecha
+        if (target.id === "fechaReserva") {
+            await actualizarHorarios();
+        }
 
-            // Habilita fecha
-            fecha.disabled = false;
+        // 3. Selecciona horario -> Habilita monto (50% y 100%)
+        if (target.classList.contains("horario")) {
+            const inputHoraFin = document.getElementById("horaFin");
+            if (inputHoraFin) inputHoraFin.value = target.dataset.horaFin;
 
-            // Obtiene el precio de la cancha seleccionada
-            const precio = parseFloat(this.dataset.precio);
+            document.querySelectorAll(".monto-reserva").forEach(m => m.disabled = false);
+        }
 
-            // Muestra el 50%
-            precioMitad.textContent =
-                "$" + (precio / 2).toLocaleString("es-AR");
+        // 4. Selecciona monto -> Habilita métodos de pago
+        if (target.classList.contains("monto-reserva")) {
+            document.querySelectorAll(".metodo-pago").forEach(mp => mp.disabled = false);
+        }
 
-            // Muestra el 100%
-            precioTotal.textContent =
-                "$" + precio.toLocaleString("es-AR");
-
-        });
-
+        // 5. Selecciona método de pago -> Habilita botón Confirmar Reserva
+        if (target.classList.contains("metodo-pago")) {
+            const btn = document.getElementById("btnConfirmar");
+            if (btn) btn.disabled = false;
+        }
     });
 
+    async function actualizarHorarios() {
+        const canchaSeleccionada = document.querySelector(".cancha-selector:checked");
+        const mensajeHorario = document.getElementById("mensajeHorario");
+        const horarios = document.querySelectorAll(".horario");
 
-    // 2 - Selecciona fecha → habilita horarios
-    fecha.addEventListener("change", function() {
+        if (!canchaSeleccionada) {
+            if (mensajeHorario) mensajeHorario.textContent = "Primero seleccioná una cancha arriba.";
+            return;
+        }
 
-        horarios.forEach(horario => {
+        if (!inputFecha || !inputFecha.value) return;
 
-            horario.disabled = false;
+        if (mensajeHorario) mensajeHorario.textContent = "Consultando disponibilidad...";
 
-        });
+        try {
+            const url = "/Reservas/GetDisponibilidad?canchaId=" + canchaSeleccionada.value + "&fecha=" + inputFecha.value;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Error HTTP " + response.status);
 
-    });
+            const data = await response.json();
 
+            horarios.forEach(radio => {
+                const horaStr = radio.value;
+                const horaNum = parseInt(radio.dataset.hora);
+                const label = document.getElementById("label-hora-" + horaNum);
+                const subtexto = label ? label.querySelector(".estado-texto") : null;
 
-    // 3 - Selecciona horario → guarda HoraFin + habilita monto
-    horarios.forEach(radio => {
+                radio.checked = false;
 
-        radio.addEventListener("change", function() {
+                const fueraDeFranja = horaNum < data.horaDesde || horaNum > data.horaHasta;
+                const estaOcupado = data.ocupados && data.ocupados.includes(horaStr);
 
-            // Guarda HoraFin
-            document.getElementById("horaFin").value =
-                this.dataset.horaFin;
-
-            // Habilita 50% y 100%
-            montosReserva.forEach(monto => {
-
-                monto.disabled = false;
-
+                if (estaOcupado) {
+                    radio.disabled = true;
+                    if (label) label.className = "btn btn-outline-danger w-100 py-2 label-horario disabled";
+                    if (subtexto) subtexto.textContent = "Reservado";
+                } else if (fueraDeFranja) {
+                    radio.disabled = true;
+                    if (label) label.className = "btn btn-outline-secondary w-100 py-2 label-horario disabled";
+                    if (subtexto) subtexto.textContent = "Cerrado";
+                } else {
+                    radio.disabled = false;
+                    if (label) label.className = "btn btn-outline-success w-100 py-2 label-horario";
+                    if (subtexto) subtexto.textContent = "a " + radio.dataset.horaFin;
+                }
             });
 
-        });
-
-    });
-
-
-    // 4 - Selecciona monto → habilita métodos de pago
-    montosReserva.forEach(monto => {
-
-        monto.addEventListener("change", function() {
-
-            metodosPago.forEach(metodo => {
-
-                metodo.disabled = false;
-
-            });
-
-        });
-
-    });
-
+            if (mensajeHorario) mensajeHorario.textContent = "Los botones en verde están disponibles. Elegí tu horario:";
+        } catch (err) {
+            horarios.forEach(radio => radio.disabled = false);
+            if (mensajeHorario) mensajeHorario.textContent = "Seleccioná tu horario disponible:";
+        }
+    }
 </script>
+
+<style>
+    /* 1. TURNO DISPONIBLE (Sin seleccionar) */
+    .label-horario.btn-outline-success {
+        background-color: rgba(34, 197, 94, 0.16) !important;
+        border: 1.5px solid #22c55e !important;
+        color: #dcfce7 !important;
+        transition: all 0.2s ease;
+    }
+
+        .label-horario.btn-outline-success:hover {
+            background-color: rgba(34, 197, 94, 0.35) !important;
+            transform: translateY(-2px);
+        }
+
+    /* 2. TURNO SELECCIONADO POR EL USUARIO */
+    .btn-check.horario:checked + .label-horario {
+        background-color: #16a34a !important;
+        border: 2px solid #ffffff !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 15px rgba(34, 197, 94, 0.65);
+        transform: scale(1.03);
+    }
+    /* 3. TURNO RESERVADO / OCUPADO */
+    .label-horario.btn-outline-danger.disabled {
+        background-color: rgba(220, 38, 38, 0.15) !important;
+        border: 1px solid rgba(220, 38, 38, 0.5) !important;
+        color: #fca5a5 !important;
+        opacity: 0.75;
+    }
+
+    /* 4. TURNO CERRADO (Fuera de horario de cancha) */
+    .label-horario.btn-outline-secondary.disabled {
+        background-color: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: #64748b !important;
+        opacity: 0.5;
+    }
+</style>
