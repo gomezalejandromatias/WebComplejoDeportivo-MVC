@@ -49,7 +49,7 @@ namespace WebComplejoDeportivo_MCV.Controllers
 
 
 
-            var usuario = await _usermanager.Users.Include(u=>u.Rol).Include(u=>u.Complejo).Where(u => u.Rol.Nombre == "Admin" || u.Rol.Nombre == "Empleado").ToListAsync();
+            var usuario = await _usermanager.Users.Include(u=>u.Rol).Include(u=>u.Complejo).Where(u => u.Activo == true ).Where(u=> u.Rol.Nombre  == "Admin" || u.Rol.Nombre == "Empleado" || u.Rol.Nombre=="Desarrollador").ToListAsync();
 
            
 
@@ -129,45 +129,53 @@ namespace WebComplejoDeportivo_MCV.Controllers
    
 
         // GET: UsuarioController/Edit/5
-        public ActionResult Edit(int id)
+        public async Task<ActionResult> Edit(string id)
         {
-            return View();
+            var usuario = await _usermanager.Users.Include(u => u.Rol).Include(u => u.Complejo).Where(u => u.Id == id).FirstAsync();
+
+            if(usuario == null)
+            {
+                return NotFound();
+            }
+
+
+            return View("ModificarUsuario",usuario);
         }
 
-        // POST: UsuarioController/Edit/5
+      
+
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<ActionResult> Delete(string id)
         {
-            try
+             var usuario = await _usermanager.FindByIdAsync(id);
+
+            
+
+            if(usuario == null)
             {
-                return RedirectToAction(nameof(Index));
+                return NotFound();
+
+
             }
-            catch
+
+            usuario.Activo= false;
+
+           var resultado = await _usermanager.UpdateAsync(usuario);
+
+            if (resultado.Succeeded)
             {
-                return View();
+
+            return RedirectToAction("ListaUsuario");
+
             }
+
+            return BadRequest("No se pudo eliminar");
+
+
         }
 
-        // GET: UsuarioController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: UsuarioController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+     
     }
 }

@@ -137,8 +137,18 @@
 
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
 
-                        @if (User.IsInRole("Administrador") || User.IsInRole("Empleado"))
+           
+
+                        <!-- ENLACE MIS RESERVAS PARA CLIENTES LOGUEADOS -->
+                        @if (User.Identity != null && User.Identity.IsAuthenticated || User.IsInRole("Administrador") || User.IsInRole("Empleado") || User.IsInRole("Desarrollador"))
                         {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Reservas"
+                                   asp-action="Index">
+                                    <i class="bi bi-calendar-check text-success"></i> Mis Reservas
+                                </a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link"
                                    asp-controller="Home"
@@ -172,35 +182,30 @@
                             </li>
                         }
 
-                        <!-- ENLACE MIS RESERVAS PARA CLIENTES LOGUEADOS -->
-                        @if (User.Identity != null && User.Identity.IsAuthenticated && !User.IsInRole("Administrador") && !User.IsInRole("Empleado"))
+                    
+                        <!-- ENLACES DE USUARIOS AGREGADOS POR TU COMPAÑERO (ESTILIZADOS) -->
+                        @if (User.IsInRole("Desarrollador"))
                         {
+
                             <li class="nav-item">
                                 <a class="nav-link"
-                                   asp-controller="Reservas"
+                                   asp-controller="Usuario"
                                    asp-action="Index">
-                                    <i class="bi bi-calendar-check text-success"></i> Mis Reservas
+                                    <i class="bi bi-person-plus text-info"></i> Crear Usuario
                                 </a>
                             </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Usuario"
+                                   asp-action="ListaUsuario">
+                                    <i class="bi bi-person-lines-fill text-warning"></i> Usuarios
+                                </a>
+                            </li>
+
                         }
 
-                        <!-- ENLACES DE USUARIOS AGREGADOS POR TU COMPAÑERO (ESTILIZADOS) -->
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Usuario"
-                               asp-action="Index">
-                                <i class="bi bi-person-plus text-info"></i> Crear Usuario
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Usuario"
-                               asp-action="ListaUsuario">
-                                <i class="bi bi-person-lines-fill text-warning"></i> Usuarios
-                            </a>
-                        </li>
-
+                        
                     </ul>
 
                     <!-- ACCIÓN PRINCIPAL Y LOGIN -->
@@ -220,32 +225,32 @@
             </div>
         </nav>
 
-            </div>
-        </nav>
-    </header>
+    </div>
+</nav>
+</header>
 
-    <!-- CONTENIDO DE CADA VISTA -->
-    <main class="flex-grow-1">
-        @RenderBody()
-    </main>
+<!-- CONTENIDO DE CADA VISTA -->
+<main class="flex-grow-1">
+    @RenderBody()
+</main>
 
-    <!-- FOOTER -->
-    <footer class="border-top border-secondary mt-5 py-4 bg-black text-secondary">
-        <div class="container text-center">
-            <p class="mb-1 text-light fw-semibold">
-                ⚽ Mi Cancha
-            </p>
-            <small>
-                Sistema de gestión y reservas de complejos deportivos
-            </small>
-        </div>
-    </footer>
+<!-- FOOTER -->
+<footer class="border-top border-secondary mt-5 py-4 bg-black text-secondary">
+    <div class="container text-center">
+        <p class="mb-1 text-light fw-semibold">
+            ⚽ Mi Cancha
+        </p>
+        <small>
+            Sistema de gestión y reservas de complejos deportivos
+        </small>
+    </div>
+</footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+@await RenderSectionAsync("Scripts", required: false)
 
 </body>
 </html>

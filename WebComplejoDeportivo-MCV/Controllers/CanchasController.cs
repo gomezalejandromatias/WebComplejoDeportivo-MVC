@@ -6,7 +6,7 @@ using WebComplejoDeportivo_MCV.Data;
 using Microsoft.AspNetCore.Authorization;
 using WebComplejoDeportivo_MCV.Autenticacion;
 
-[Authorize]
+
 [Authorize (Roles= Roles.AdministradorEmpleado)]
 public class CanchasController : Controller
 { 

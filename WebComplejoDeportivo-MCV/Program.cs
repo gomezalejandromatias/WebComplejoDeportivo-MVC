@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using WebComplejoDeportivo_MCV.Data;
 using WebComplejoDeportivo_MCV.Models;
+using WebComplejoDeportivo_MCV.Autenticacion;
 
 
 
@@ -81,7 +82,8 @@ builder.Services.AddDefaultIdentity<Usuario>(options =>
 
     // Indica que Identity guardará usuarios y roles en la BD
     // utilizando Entity Framework y nuestro ComplejoDbContext.
-    .AddEntityFrameworkStores<ComplejoDbContext>();
+    .AddEntityFrameworkStores<ComplejoDbContext>()
+    .AddClaimsPrincipalFactory<UsuarioClaimsFactory>();
 
 
 

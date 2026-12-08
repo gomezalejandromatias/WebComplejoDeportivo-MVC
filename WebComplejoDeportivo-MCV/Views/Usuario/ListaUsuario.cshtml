@@ -42,7 +42,7 @@
                 <td>@item.Apellido</td>
                 <td>@item.Email</td>
                 <td>@item.Rol.Nombre</td>
-                <td>@item.Complejo.Nombre</td>
+                <td>@item.Complejo?.Nombre</td>
                 <td>@item.Activo</td>
 
                 <td>
@@ -62,7 +62,7 @@
                 </td>
 
                 <td>
-                    <form asp-action="Edit" method="post">
+                    <form asp-action="Edit" method="get">
 
                         <input type="hidden" name="Id" value="@item.Id"/>
 

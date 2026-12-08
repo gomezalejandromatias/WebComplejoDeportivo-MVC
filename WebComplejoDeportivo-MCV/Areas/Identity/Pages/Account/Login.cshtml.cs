@@ -18,6 +18,7 @@ using WebComplejoDeportivo_MCV.Data;
 using WebComplejoDeportivo_MCV.Models;
 using System.Threading.Tasks.Dataflow;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace WebComplejoDeportivo_MCV.Areas.Identity.Pages.Account;
 
@@ -26,10 +27,13 @@ public class LoginModel : PageModel
     private readonly SignInManager<Usuario> _signInManager;
     private readonly ILogger<LoginModel> _logger;
 
-    public LoginModel(SignInManager<Usuario> signInManager, ILogger<LoginModel> logger)
+    private readonly UserManager<Usuario> _userManager;
+
+    public LoginModel(SignInManager<Usuario> signInManager, ILogger<LoginModel> logger,UserManager<Usuario>userManager)
     {
         _signInManager = signInManager;
         _logger = logger;
+        _userManager = userManager;
     }
 
     /// <summary>
@@ -107,12 +111,28 @@ public class LoginModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
+           
+
+            var usuario = await _userManager.FindByEmailAsync(Input.Email);
+
+            if (usuario == null || usuario.Activo== false)
+            {
+
+            ModelState.AddModelError("", "Usuario Inhabilitado");
+            return Page();
+
+            }
+
+
         returnUrl ??= Url.Content("~/");
 
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
         if (ModelState.IsValid)
         {
+            
+            
+
             // This doesn't count login failures towards account lockout
             // To enable password failures to trigger account lockout, set lockoutOnFailure: true
             var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
