@@ -6,7 +6,16 @@
 
 @model List<Usuario>
 
-<h1>Tabla de Usuarios</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>Tabla de Usuarios</h1>
+
+    <a asp-action="ReestablecerUsuario" class="btn btn-success">
+        Restablecer usuario
+    </a>
+
+</div>
 
 <table class="table table-striped table-bordered table-hover">
 

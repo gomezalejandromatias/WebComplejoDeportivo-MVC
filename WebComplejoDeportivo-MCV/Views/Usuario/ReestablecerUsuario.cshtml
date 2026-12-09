@@ -1,0 +1,97 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model List<Usuario>
+
+<h1>Reestablecer Usuarios</h1>
+<table class="table table-striped table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+            <td>Nombre</td>
+            <td>Apellido</td>
+            <td>Email</td>
+            <td>Rol</td>
+            <td>Complejo</td>
+            <td>Estado</td>
+            <td>Acciones</td>
+            
+
+
+
+        
+    
+    
+    
+        </tr>
+
+
+
+
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+
+            
+            <tr>
+
+                <td>@item.Nombre</td>
+                <td>@item.Apellido</td>
+                <td>@item.Email</td>
+                <td>@item.Rol.Nombre</td>
+                <td>@item.Complejo?.Nombre</td>
+                <td>@item.Activo</td>
+                
+
+                <td>
+
+                    <form asp-action="Reestablecer" method="post"> 
+
+
+                        <input type="hidden" name="Id" value="@item.Id" />   
+
+                        <button type="submit" class="btn btn-danger">Reestablecer Usuario</button>
+
+
+
+                    </form>
+
+
+
+                </td>
+
+
+            </tr>
+
+
+
+
+        }
+
+            
+
+
+        
+
+
+
+
+    </tbody>
+
+ 
+
+
+
+
+
+
+
+</table>

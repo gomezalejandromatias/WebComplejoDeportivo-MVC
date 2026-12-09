@@ -4,53 +4,122 @@
 @{
 }
 
-@model Usuario
+@model WebComplejoDeportivo_MCV.Models.ViewModels.ModificarUsuarioViewModel
 
 <h1>Modificar Usuario</h1>
 
-<table class="table table-striped table-bordered table-hover">
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
 
-    <thead class="table-dark">
-
-        <tr>
-
-            <td>Nombre</td>
-            <td>Apellido</td>
-            <td>Email</td>
-            <td>Rol</td>
-            <td>Complejo</td>
+<form asp-action="ModificarUsuario" method="post">
 
 
-        </tr>
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <table class="table table-striped table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <td>Nombre</td>
+                <td>Apellido</td>
+                <td>Email</td>
+                <td>Rol</td>
+                <td>Complejo</td>
+
+
+            </tr>
 
 
 
 
 
-    </thead>
+        </thead>
 
 
-    <tbody>
-        <tr>    
+        <tbody>
+            <tr>
 
-            <td>@Model.Nombre</td>
-            <td>@Model.Apellido</td>
-            <td>@Model.Email</td>
-            <td>@Model.Rol.Nombre</td>
-            <td>@Model.Complejo?.Nombre</td>
+                <td>@Model.Nombre</td>
+                <td>@Model.Apellido</td>
+                <td>@Model.Email</td>
+                <td>@Model.NombreRol</td>
+                <td>@Model.NombreComplejo</td>
+
             
 
-
-        </tr>
-
+            </tr>
 
 
 
 
 
-    </tbody>
+
+        </tbody>
 
 
 
 
-</table>
+    </table>
+
+
+    <table>
+
+        <div class="usuario-campo">
+
+            <label asp-for="Nombre"></label>
+            <input asp-for="Nombre" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+
+        </div>
+
+        <div class="usuario-campo">
+            <label asp-for="Apellido"></label>
+            <input asp-for="Apellido" />
+            <span asp-validation-for="Apellido" class="text-danger"></span>
+        </div>
+        <div class="usuario-campo">
+
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="usuario-campo">
+            <label asp-for="RolId"></label>
+            <select asp-for="RolId" asp-items="ViewBag.Roles"><option value="">Seleccionar Rol</option></select>
+
+            <span asp-validation-for="RolId" class="text-danger"></span>
+        </div>
+
+        <div class="usuario-campo">
+
+            <label asp-for="ComplejoId"></label>
+            <select asp-for="ComplejoId" asp-items="ViewBag.Complejos"><option value="">Seleccionar Complejo</option></select>
+
+
+
+        </div>
+
+
+    </table>
+
+    <div class="mt-4">
+
+        <button type="submit" class="btn btn-light w-1000">
+            Modificar usuario
+
+        </button>
+
+    </div>
+
+
+
+
+</form>
+
