@@ -55,7 +55,7 @@ public class ForgotPasswordModel : PageModel
         if (ModelState.IsValid)
         {
             var user = await _userManager.FindByEmailAsync(Input.Email);
-            if (user == null || !(await _userManager.IsEmailConfirmedAsync(user)))
+            if (user == null ) /*!(await _userManager.IsEmailConfirmedAsync(user))) */
             {
                 // Don't reveal that the user does not exist or is not confirmed
                 return RedirectToPage("./ForgotPasswordConfirmation");
@@ -71,12 +71,16 @@ public class ForgotPasswordModel : PageModel
                 values: new { area = "Identity", code },
                 protocol: Request.Scheme)!;
 
+            var tipo = _emailSender.GetType().FullName;
+
             await _emailSender.SendEmailAsync(
                 Input.Email,
-                "Reset Password",
-                $"Please reset your password by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                "Reestablecer Clave",
+                $"Porfavor Inntroduzca la Clave Nueva <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
-            return RedirectToPage("./ForgotPasswordConfirmation");
+            TempData["MensajeEmail"] = "Le va a llegar un email con link parta confirmar su clave";
+
+            return RedirectToPage("./ForgotPassword");
         }
 
         return Page();

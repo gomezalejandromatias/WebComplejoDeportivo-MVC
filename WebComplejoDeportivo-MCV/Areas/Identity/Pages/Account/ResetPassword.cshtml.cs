@@ -11,14 +11,15 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using WebComplejoDeportivo_MCV.Data;
+using WebComplejoDeportivo_MCV.Models;
 
 namespace WebComplejoDeportivo_MCV.Areas.Identity.Pages.Account;
 
 public class ResetPasswordModel : PageModel
 {
-    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly UserManager<Usuario> _userManager;
 
-    public ResetPasswordModel(UserManager<ApplicationUser> userManager)
+    public ResetPasswordModel(UserManager<Usuario> userManager)
     {
         _userManager = userManager;
     }
