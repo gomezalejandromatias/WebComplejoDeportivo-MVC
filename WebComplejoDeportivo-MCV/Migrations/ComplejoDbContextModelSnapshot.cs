@@ -102,10 +102,12 @@ namespace WebComplejoDeportivo_MCV.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("ProviderKey")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("nvarchar(max)");
@@ -142,10 +144,12 @@ namespace WebComplejoDeportivo_MCV.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("Value")
                         .HasColumnType("nvarchar(max)");
@@ -287,6 +291,27 @@ namespace WebComplejoDeportivo_MCV.Migrations
                         .IsUnique();
 
                     b.ToTable("Complejos");
+                });
+
+            modelBuilder.Entity("WebComplejoDeportivo_MCV.Models.FranjaHoraria", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
+
+                    b.Property<int>("CanchaId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Precio")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("id");
+
+                    b.HasIndex("CanchaId");
+
+                    b.ToTable("franjaHorarias");
                 });
 
             modelBuilder.Entity("WebComplejoDeportivo_MCV.Models.HorarioDisponible", b =>
@@ -936,6 +961,17 @@ namespace WebComplejoDeportivo_MCV.Migrations
                         .IsRequired();
 
                     b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("WebComplejoDeportivo_MCV.Models.FranjaHoraria", b =>
+                {
+                    b.HasOne("WebComplejoDeportivo_MCV.Models.Cancha", "Cancha")
+                        .WithMany()
+                        .HasForeignKey("CanchaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cancha");
                 });
 
             modelBuilder.Entity("WebComplejoDeportivo_MCV.Models.HorarioDisponible", b =>

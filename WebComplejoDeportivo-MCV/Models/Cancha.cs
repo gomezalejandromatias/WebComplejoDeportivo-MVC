@@ -40,6 +40,8 @@ namespace WebComplejoDeportivo_MCV.Models
 
         public List<Reserva> Reservas { get; set; } = new();
 
+        public List<FranjaHoraria> FranjaHoraria { get; set;} = new();
+
         // Esta NO se guarda en SQL.
         // Solamente recibe temporalmente el archivo del formulario.
         [NotMapped]

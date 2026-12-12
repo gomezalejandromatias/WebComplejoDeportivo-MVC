@@ -39,5 +39,7 @@ namespace WebComplejoDeportivo_MCV.Data
         public DbSet<Suscripcion> Suscripciones { get; set; }
         public DbSet<TipoCancha> TiposCancha { get; set; }
         public DbSet<TipoSocio> TiposSocio { get; set; }
+
+        public DbSet<FranjaHoraria> franjaHorarias { get; set; }
     }
 }

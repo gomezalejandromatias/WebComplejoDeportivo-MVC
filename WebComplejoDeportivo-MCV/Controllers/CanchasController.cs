@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using WebComplejoDeportivo_MCV.Autenticacion;
 
 
-[Authorize (Roles= Roles.AdministradorEmpleado)]
+//[Authorize (Roles= Roles.AdministradorEmpleado)]
 public class CanchasController : Controller
 { 
     private readonly ComplejoDbContext _context;

@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Create";
+    int i = 0;
 }
 
 <h1>Create</h1>
@@ -102,29 +103,41 @@
                               class="text-danger">
                         </span>
                     </div>
+@foreach (var item in Model.FranjaHoraria)
+{
+    <div class="d-flex gap-3">
+
+        <div>
+            <label asp-for="FranjaHoraria[i].HoraDesde"></label>
+            <input asp-for="FranjaHoraria[i].HoraDesde"
+                   type="time" class="form-control" />
+            <span asp-validation-for="FranjaHoraria[i].HoraDesde"
+                  class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="FranjaHoraria[i].HoraHasta"></label>
+            <input asp-for="FranjaHoraria[i].HoraHasta"
+                   type="time" class="form-control" />
+            <span asp-validation-for="FranjaHoraria[i].HoraHasta"
+                  class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="FranjaHoraria[i].Precio"></label>
+            <input asp-for="FranjaHoraria[i].Precio"
+                   type="number" class="form-control" />
+            <span asp-validation-for="FranjaHoraria[i].Precio"
+                  class="text-danger"></span>
+        </div>
+
+    </div>
+
+    i++;
+}
 
 
-                    @* =====================================================
-                       PRECIO
-                       Precio correspondiente a un turno de esta cancha.
-                       ===================================================== *@
-                    <div class="mb-3">
-                        <label asp-for="PrecioTurno" class="form-label">
-                            Precio por turno
-                        </label>
-
-                        <div class="input-group">
-                            <span class="input-group-text">$</span>
-
-                            <input asp-for="PrecioTurno"
-                                   class="form-control"
-                                   placeholder="Ej: 25000" />
-                        </div>
-
-                        <span asp-validation-for="PrecioTurno"
-                              class="text-danger">
-                        </span>
-                    </div>
+           
 
 
                     @* =====================================================
