@@ -237,6 +237,32 @@
         const canchaSeleccionada = document.querySelector(".cancha-selector:checked");
         const mensajeHorario = document.getElementById("mensajeHorario");
         const horarios = document.querySelectorAll(".horario");
+        const errorFecha = document.getElementById("errorFecha");
+        const hoyStr = inputFecha.min;
+        const maxStr = inputFecha.max;
+
+        if (inputFecha.value < hoyStr) {
+            if (errorFecha) {
+                errorFecha.textContent = "⚠️ No podés reservar en una fecha pasada. Elegí hoy o un día posterior.";
+                errorFecha.classList.remove("d-none");
+            }
+            horarios.forEach(r => { r.disabled = true; r.checked = false; });
+
+            if (mensajeHorario) mensajeHorario.textContent = "Corregí la fecha para ver los turnos disponibles.";
+                return;
+
+        } else if (inputFecha.value > maxStr) {
+            if (errorFecha) {
+                errorFecha.textContent = "⚠️ Solo podés reservar con hasta 60 días de anticipación.";
+                errorFecha.classList.remove("d-none");
+            }
+            horarios.forEach(r => { r.disabled = true; r.checked = false; });
+
+            if (mensajeHorario) mensajeHorario.textContent = "Corregí la fecha para ver los turnos disponibles.";
+                return;
+        }   else if (errorFecha) {
+                errorFecha.classList.add("d-none");
+            }
 
         if (!canchaSeleccionada) {
             if (mensajeHorario) mensajeHorario.textContent = "Primero seleccioná una cancha arriba.";
