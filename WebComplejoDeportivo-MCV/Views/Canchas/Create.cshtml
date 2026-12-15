@@ -5,7 +5,7 @@
     int i = 0;
 }
 
-<h1>Create</h1>
+<h1>Crear Canchas</h1>
 
 <h4>Cancha</h4>
 <hr />
@@ -103,38 +103,56 @@
                               class="text-danger">
                         </span>
                     </div>
-@foreach (var item in Model.FranjaHoraria)
-{
-    <div class="d-flex gap-3">
+<div id="contenedorFranjas">
 
-        <div>
-            <label asp-for="FranjaHoraria[i].HoraDesde"></label>
-            <input asp-for="FranjaHoraria[i].HoraDesde"
-                   type="time" class="form-control" />
-            <span asp-validation-for="FranjaHoraria[i].HoraDesde"
-                  class="text-danger"></span>
+    @foreach (var item in Model.FranjaHoraria)
+    {
+        <div class="franja d-flex gap-3 align-items-end mt-3">
+
+            <div>
+                <label asp-for="FranjaHoraria[i].HoraDesde"></label>
+                <input asp-for="FranjaHoraria[i].HoraDesde"
+                       type="time" class="form-control" />
+                <span asp-validation-for="FranjaHoraria[i].HoraDesde"
+                      class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="FranjaHoraria[i].HoraHasta"></label>
+                <input asp-for="FranjaHoraria[i].HoraHasta"
+                       type="time" class="form-control" />
+                <span asp-validation-for="FranjaHoraria[i].HoraHasta"
+                      class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="FranjaHoraria[i].Precio">
+                    Precio $
+                </label>
+                <input asp-for="FranjaHoraria[i].Precio"
+                       type="number" class="form-control" />
+                <span asp-validation-for="FranjaHoraria[i].Precio"
+                      class="text-danger"></span>
+            </div>
+
+                  <button type="button"
+                    class="btn btn-danger"
+                    onclick="eliminarFranja(this)">
+                Eliminar
+            </button>
+
         </div>
 
-        <div>
-            <label asp-for="FranjaHoraria[i].HoraHasta"></label>
-            <input asp-for="FranjaHoraria[i].HoraHasta"
-                   type="time" class="form-control" />
-            <span asp-validation-for="FranjaHoraria[i].HoraHasta"
-                  class="text-danger"></span>
-        </div>
+        i++;
+    }
 
-        <div>
-            <label asp-for="FranjaHoraria[i].Precio"></label>
-            <input asp-for="FranjaHoraria[i].Precio"
-                   type="number" class="form-control" />
-            <span asp-validation-for="FranjaHoraria[i].Precio"
-                  class="text-danger"></span>
-        </div>
+</div>
+                    <button type="button" onclick="agregarFranja()"
+                            class="btn btn-primary mt-3">
+                        + Agregar franja horaria
+                    </button>
 
-    </div>
-
-    i++;
-}
+ 
 
 
            
@@ -238,4 +256,87 @@
 
     </div>
 </div>
+
+<script>
+
+    let indice = @Model.FranjaHoraria.Count;
+
+    function agregarFranja() {
+
+        let contenedor = document.getElementById("contenedorFranjas");
+
+        let nuevaFranja = `
+            <div class="franja d-flex gap-3 align-items-end mt-3">
+
+                <div>
+                    <label>Hora desde</label>
+                    <input type="time"
+                           name="FranjaHoraria[${indice}].HoraDesde"
+                           class="form-control" />
+                </div>
+
+                <div>
+                    <label>Hora hasta</label>
+                    <input type="time"
+                           name="FranjaHoraria[${indice}].HoraHasta"
+                           class="form-control" />
+                </div>
+
+                <div>
+                    <label>Precio $</label>
+                    <input type="number"
+                           name="FranjaHoraria[${indice}].Precio"
+                           class="form-control" />
+                </div>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        onclick="eliminarFranja(this)">
+                    Eliminar
+                </button>
+
+            </div>
+        `;
+
+        contenedor.insertAdjacentHTML("beforeend", nuevaFranja);
+
+        indice++;
+    }
+
+
+    function eliminarFranja(boton) 
+    {
+
+        boton.closest(".franja").remove();
+
+        let franjas = document.querySelectorAll("#contenedorFranjas .franja");
+
+        franjas.forEach((franja, i) => {
+
+            franja.querySelectorAll("[name], [id], [for], [data-valmsg-for]")
+                .forEach(elemento => {
+
+                    ["name", "id", "for", "data-valmsg-for"]
+                        .forEach(atributo => {
+
+                            if (elemento.hasAttribute(atributo)) {
+
+                                let valor = elemento.getAttribute(atributo);
+
+                                valor = valor
+                                    .replace(/FranjaHoraria\[\d+\]/g, `FranjaHoraria[${i}]`)
+                                    .replace(/FranjaHoraria_\d+__/g, `FranjaHoraria_${i}__`);
+
+                                elemento.setAttribute(atributo, valor);
+                            }
+
+                        });
+                });
+        });
+
+        indice = franjas.length;
+    }
+
+</script>
+
 

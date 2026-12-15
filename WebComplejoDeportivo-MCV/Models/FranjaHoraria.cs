@@ -7,7 +7,7 @@
         public DateTime HoraDesde { get; set; }
         public DateTime HoraHasta { get; set; }
 
-        public Cancha Cancha { get; set; }
+        public Cancha? Cancha { get; set; }
         public decimal Precio { get; set; }
 
 

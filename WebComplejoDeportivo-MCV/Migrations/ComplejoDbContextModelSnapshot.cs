@@ -304,6 +304,12 @@ namespace WebComplejoDeportivo_MCV.Migrations
                     b.Property<int>("CanchaId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("HoraDesde")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("HoraHasta")
+                        .HasColumnType("datetime2");
+
                     b.Property<decimal>("Precio")
                         .HasColumnType("decimal(18,2)");
 
@@ -966,7 +972,7 @@ namespace WebComplejoDeportivo_MCV.Migrations
             modelBuilder.Entity("WebComplejoDeportivo_MCV.Models.FranjaHoraria", b =>
                 {
                     b.HasOne("WebComplejoDeportivo_MCV.Models.Cancha", "Cancha")
-                        .WithMany()
+                        .WithMany("FranjaHoraria")
                         .HasForeignKey("CanchaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1118,6 +1124,8 @@ namespace WebComplejoDeportivo_MCV.Migrations
 
             modelBuilder.Entity("WebComplejoDeportivo_MCV.Models.Cancha", b =>
                 {
+                    b.Navigation("FranjaHoraria");
+
                     b.Navigation("HorariosDisponibles");
 
                     b.Navigation("Reservas");

@@ -4,7 +4,7 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+<h1>Sector Canchas</h1>
 
 
 <div class="container mt-4">
@@ -92,12 +92,20 @@
                                 </td>
 
 
-                                <!-- PRECIO -->
-                                <td>
-                                    <strong>
-                                        $@item.PrecioTurno.ToString("N0")
-                                    </strong>
-                                </td>
+                           <!-- FRANJAS HORARIAS Y PRECIOS -->
+<td>
+    @foreach (var franja in item.FranjaHoraria)
+    {
+        <div class="mb-2">
+            @franja.HoraDesde.ToString("HH:mm") -
+            @franja.HoraHasta.ToString("HH:mm")
+
+            <strong>
+                $@franja.Precio.ToString("N0")
+            </strong>
+        </div>
+    }
+</td>
 
 
                                 <!-- ESTADO -->

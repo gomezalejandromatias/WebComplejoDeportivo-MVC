@@ -22,7 +22,7 @@ public class CanchasController : Controller
     // GET: CANCHAS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Canchas.ToListAsync());
+        return View(await _context.Canchas.Include(f=>f.FranjaHoraria).ToListAsync());
     }
 
     // GET: CANCHAS/Details/5
@@ -48,9 +48,11 @@ public class CanchasController : Controller
     {
         ViewBag.TiposCancha =  _context.TiposCancha.ToList();
 
-       
+       Cancha cancha = new Cancha();
 
-        return View();
+        cancha.FranjaHoraria.Add(new FranjaHoraria());
+
+        return View(cancha);
     }
 
     // POST: CANCHAS/Create
@@ -59,11 +61,11 @@ public class CanchasController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
-        [Bind("TipoCanchaId,Nombre,Descripcion,PrecioTurno,FotoUrl,Activa,FotoArchivo")]
+        [Bind("TipoCanchaId,Nombre,Descripcion,PrecioTurno,FotoUrl,Activa,FotoArchivo,FranjaHoraria")]
     Cancha cancha)
     {
         // TEMPORAL hasta implementar el usuario autenticado
-        cancha.ComplejoId = 1;
+        cancha.ComplejoId = 3;
 
         if (ModelState.IsValid)
         {
