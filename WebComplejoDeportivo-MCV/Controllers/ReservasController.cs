@@ -111,6 +111,15 @@ public class ReservasController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("CanchaId,Fecha,HoraInicio,HoraFin,Observaciones")] Reserva reserva, int PorcentajePago, string MetodoPago)
     {
+        // Validar que la fecha no sea anterior a hoy
+        var hoy = DateOnly.FromDateTime(DateTime.Today);
+        if (reserva.Fecha < hoy)
+        {
+            ModelState.AddModelError("Fecha", "No podés realizar una reserva en una fecha anterior a hoy.");
+            ViewBag.Canchas = _context.Canchas.Where(c => c.Activa).ToList();
+            return View(reserva);
+        }
+
         var cancha = await _context.Canchas.FindAsync(reserva.CanchaId);
 
         if (cancha == null)
