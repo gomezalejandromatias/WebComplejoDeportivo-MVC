@@ -15,7 +15,7 @@
         <h2>Crear el Perfil del Complejo</h2>
         <p>Registre el Perfil del Complejo porfavor</p>
 
-        <form asp-action="" method="post">
+        <form asp-action="Create" method="post">
 
             <div class="text-center mb-3">
                 <div class="profile-img-container mb-3">
@@ -28,7 +28,7 @@
                             class="edit-btn"
                             onclick="document.getElementById('LogoArchivo').click()">
 
-                        <span  class="material-symbols-outlined"
+                        <span class="material-symbols-outlined"
                               style="font-size: 16px;">edit</span>
 
                     </button>
@@ -36,7 +36,7 @@
                     <input type="file"
                            asp-for="LogoArchivo"
                            accept="image/png,image/jpeg,image/webp"
-                           class="d-none" onchange="MostrarImagen(this)"/>
+                           class="d-none" onchange="MostrarImagen(this)" />
 
                 </div>
 
@@ -57,11 +57,22 @@
 
             </div>
 
+
+            <div class="mb-3">
+
+                <label asp-for="Ubicacion">Copie la Ubicacion del Predio</label>
+                <input asp-for="Ubicacion" class="form-control" type="url" placeholder="Pega el enlace de Google maps" />
+
+                <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary mt-2">Buscar Ubicacion</a>
+
+            
+            </div>
+
             <div class="form-check form-switch d-flex align-items-center gap-2 mb-3">
 
-                <input asp-for="Activo"
+                <input type="hidden" asp-for="Activo"
                        class="form-check-input"
-                       role="switch" />
+                       role="switch" disabled />
 
                 <label asp-for="Activo" class="form-check-label">
                     Perfil activo
@@ -70,8 +81,10 @@
             </div>
 
 
+            <div>
 
-
+                <button type="submit" class="btn btn-primary"> Guardar Perfil</button>
+            </div>
 
 
 

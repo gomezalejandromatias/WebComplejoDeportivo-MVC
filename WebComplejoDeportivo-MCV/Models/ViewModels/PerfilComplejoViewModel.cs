@@ -12,6 +12,8 @@ namespace WebComplejoDeportivo_MCV.Models.ViewModels
         [Required(ErrorMessage = "Ingrese la dirección del predio")]
         public string Direccion { get; set; } = string.Empty;
 
+        public string Ubicacion {get; set; } = string.Empty;
+
         public bool Activo { get; set; } = true;
 
         public string? LogoUrl { get; set; }

@@ -14,9 +14,15 @@ namespace WebComplejoDeportivo_MCV.Models
         [MaxLength(150)]
         public string Nombre { get; set; } = string.Empty;
 
+        /// NOMBRE COMERCIAL
+        [Required]
+        public string NombreComercial { get; set; } = string.Empty;
+
         [Required]
         [MaxLength(200)]
         public string Direccion { get; set; } = string.Empty;
+        [Required]
+        public string Ubicacion {  get; set; }   = string.Empty;
 
         [Required]
         [MaxLength(30)]

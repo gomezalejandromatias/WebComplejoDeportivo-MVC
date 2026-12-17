@@ -1,5 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebComplejoDeportivo_MCV.Data;
+using WebComplejoDeportivo_MCV.Models;
 using WebComplejoDeportivo_MCV.Models.ViewModels;
 
 namespace WebComplejoDeportivo_MCV.Controllers
@@ -7,6 +11,16 @@ namespace WebComplejoDeportivo_MCV.Controllers
     public class ComplejoController : Controller
     {
         // GET: ComplejoController
+
+        private readonly ComplejoDbContext _complejoDbContext;
+        private readonly UserManager<Usuario> _userManager;
+
+        public ComplejoController( ComplejoDbContext complejoDbContext,UserManager<Usuario> userManager)
+        {
+            _complejoDbContext = complejoDbContext;
+            _userManager = userManager;
+        }
+
         public ActionResult Index()
         {
             PerfilComplejoViewModel perfilComplejoViewModel = new PerfilComplejoViewModel();
@@ -20,10 +34,52 @@ namespace WebComplejoDeportivo_MCV.Controllers
             return View();
         }
 
-        // GET: ComplejoController/Create
-        public ActionResult Create()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+
+        public async Task<ActionResult> Create(PerfilComplejoViewModel model)
         {
-            return View();
+
+            if (model == null)
+            {
+
+                return NotFound();
+            }
+
+            try
+            {
+
+            var PerfilComplejo = await _userManager.GetUserAsync(User);
+
+
+            var complejo = await _complejoDbContext.Complejos.FirstOrDefaultAsync(c => c.Id == PerfilComplejo.ComplejoId);
+            
+                 complejo.NombreComercial = model.Nombre;
+                complejo.Direccion = model.Direccion;
+                complejo.Ubicacion = model.Ubicacion;
+                complejo.Activo = model.Activo;
+
+
+         
+            await _complejoDbContext.SaveChangesAsync();
+
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
+
+
+
+            return BadRequest("Index");
+
+
+
+
+
+           
         }
 
         // POST: ComplejoController/Create
