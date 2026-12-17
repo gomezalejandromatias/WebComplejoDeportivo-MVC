@@ -1,0 +1,112 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+@model WebComplejoDeportivo_MCV.Models.ViewModels.PerfilComplejoViewModel
+
+<div class="usuario-container">
+
+    <div class="usuario-card">
+
+
+        <h2>Crear el Perfil del Complejo</h2>
+        <p>Registre el Perfil del Complejo porfavor</p>
+
+        <form asp-action="" method="post">
+
+            <div class="text-center mb-3">
+                <div class="profile-img-container mb-3">
+                    <img alt="Foto del Complejo"
+                         id="ProfileImg"
+                         class="profile-img"
+                         src="@Model.LogoUrl" />
+
+                    <button type="button"
+                            class="edit-btn"
+                            onclick="document.getElementById('LogoArchivo').click()">
+
+                        <span  class="material-symbols-outlined"
+                              style="font-size: 16px;">edit</span>
+
+                    </button>
+
+                    <input type="file"
+                           asp-for="LogoArchivo"
+                           accept="image/png,image/jpeg,image/webp"
+                           class="d-none" onchange="MostrarImagen(this)"/>
+
+                </div>
+
+
+
+            </div>
+
+            <div class="usuario-campo">
+                <label asp-for="Nombre">Nombre del Complejo</label>
+                <input asp-for="Nombre" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="usuario-campo">
+                <label asp-for="Direccion">Direccion Del Predio</label>
+                <input asp-for="Direccion" />
+                <span asp-validation-for="Direccion" class="text-danger"></span>
+
+            </div>
+
+            <div class="form-check form-switch d-flex align-items-center gap-2 mb-3">
+
+                <input asp-for="Activo"
+                       class="form-check-input"
+                       role="switch" />
+
+                <label asp-for="Activo" class="form-check-label">
+                    Perfil activo
+                </label>
+
+            </div>
+
+
+
+
+
+
+
+
+
+        </form>
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+</div>
+
+<script>
+    function MostrarImagen(input) {
+
+        if (input.files.length > 0) {
+
+            const imagen = document.getElementById("ProfileImg");
+
+            imagen.src = URL.createObjectURL(input.files[0]);
+        }
+    }
+</script>
