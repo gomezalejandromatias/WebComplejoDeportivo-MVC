@@ -5,9 +5,10 @@ namespace WebComplejoDeportivo_MCV.Models.ViewModels
     public class PerfilComplejoViewModel
     {
 
+        public int ComplejoId { get; set; }
 
         [Required(ErrorMessage = "Ingrese el nombre del complejo")]
-        public string Nombre { get; set; } = string.Empty;
+        public string NombreComercial { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Ingrese la dirección del predio")]
         public string Direccion { get; set; } = string.Empty;

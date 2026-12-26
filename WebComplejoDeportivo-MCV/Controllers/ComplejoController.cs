@@ -28,9 +28,59 @@ namespace WebComplejoDeportivo_MCV.Controllers
             return View(perfilComplejoViewModel);
         }
 
-        // GET: ComplejoController/Details/5
-        public ActionResult Details(int id)
+        public IActionResult VistaMiPerfil()
         {
+
+
+            return View("MiPerfil");
+        }
+
+        public async Task<IActionResult> ListaComplejo() 
+        { 
+           var complejo = await _complejoDbContext.Complejos.ToListAsync();
+
+
+
+            return View("VistaComplejoDesarrollador", complejo);
+        
+        
+        
+        
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Edit(PerfilComplejoViewModel model)
+        {
+
+            var complejoid = await _userManager.GetUserAsync(User);
+
+
+            if (complejoid == null)
+            {
+
+
+                return Unauthorized();
+            }
+
+            var complejo = await _complejoDbContext.Complejos.FirstOrDefaultAsync(c => c.Id == complejoid.ComplejoId);
+
+
+            if(complejo == null)
+            {
+
+                return NotFound();
+
+            }
+
+
+
+            
+
+
+
+
+
             return View();
         }
 
@@ -54,7 +104,7 @@ namespace WebComplejoDeportivo_MCV.Controllers
 
             var complejo = await _complejoDbContext.Complejos.FirstOrDefaultAsync(c => c.Id == PerfilComplejo.ComplejoId);
             
-                 complejo.NombreComercial = model.Nombre;
+                 complejo.NombreComercial = model.NombreComercial;
                 complejo.Direccion = model.Direccion;
                 complejo.Ubicacion = model.Ubicacion;
                 complejo.Activo = model.Activo;
@@ -97,11 +147,7 @@ namespace WebComplejoDeportivo_MCV.Controllers
             }
         }
 
-        // GET: ComplejoController/Edit/5
-        public ActionResult Edit(int id)
-        {
-            return View();
-        }
+ 
 
         // POST: ComplejoController/Edit/5
         [HttpPost]

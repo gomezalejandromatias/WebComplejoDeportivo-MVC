@@ -1,0 +1,131 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+@model WebComplejoDeportivo_MCV.Models.ViewModels.PerfilComplejoViewModel
+
+<div class="usuario-container">
+
+
+
+    <div class="usuario-card">
+
+
+
+        <h2>Mi perfil </h2>
+        <p>Aca Puede Ver Su Perfil y Modificarlo (Actualizarlo)</p>
+
+        <form asp-action="" method="">
+            <input hidden="hidden" name="Id" value="@Model.ComplejoId" />
+            <div class="text-center mb-3">
+                <div class="profile-img-container mb-3">
+                    <img alt="Foto del Complejo"
+                         id="ProfileImg"
+                         class="profile-img"
+                         src="@Model.LogoUrl" />
+
+                    <button type="button"
+                            class="edit-btn"
+                            onclick="document.getElementById('LogoArchivo').click()">
+
+                        <span class="material-symbols-outlined"
+                              style="font-size: 16px;">edit</span>
+
+                    </button>
+
+                    <input type="file"
+                           asp-for="LogoArchivo"
+                           accept="image/png,image/jpeg,image/webp"
+                           class="d-none" onchange="MostrarImagen(this)" />
+
+                </div>
+
+
+
+            </div>
+
+
+            <div class="usuario-campo">
+
+                <label asp-for="NombreComercial">Nombre Del Complejo</label>
+                <input asp-for="NombreComercial"/>
+                <span asp-validation-for="NombreComercial" class="text-danger"></span>
+
+
+
+            </div>
+
+            <div class="usuario-campo">
+
+                <label asp-for="Direccion">Direccion Del Predio</label>
+                <input asp-for="Direccion" />
+                <span asp-validation-for="Direccion" class="text-danger"></span>
+
+
+
+            </div>
+
+
+            <div class="usuario-campo">
+                  <label asp-for="Ubicacion"></label>
+                <input asp-for="Ubicacion" class="form-control" type="url" placeholder="Pega el enlace de Google maps" />
+                <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary mt-2">Buscar Ubicacion</a>
+              
+
+
+            </div>
+
+
+
+
+
+
+            <div> 
+
+
+            <button type="submit" class="btn btn-primary" >Modificar Perfil</button>
+
+            </div>
+
+
+
+
+
+        </form>
+
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+<script>
+    function MostrarImagen(input) {
+
+        if (input.files.length > 0) {
+
+            const imagen = document.getElementById("ProfileImg");
+
+            imagen.src = URL.createObjectURL(input.files[0]);
+        }
+    }
+</script>
+
