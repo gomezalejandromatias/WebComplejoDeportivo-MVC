@@ -28,11 +28,44 @@ namespace WebComplejoDeportivo_MCV.Controllers
             return View(perfilComplejoViewModel);
         }
 
-        public IActionResult VistaMiPerfil()
+        [HttpGet]
+        public async Task<IActionResult> VistaMiPerfil()
         {
+            var usuario = await _userManager.GetUserAsync(User);
+             if(usuario == null)
+             {
+                return NotFound();
 
 
-            return View("MiPerfil");
+             }
+
+
+            var complejo = await _complejoDbContext.Complejos.FirstOrDefaultAsync(c => c.Id == usuario.ComplejoId);
+
+            if(complejo == null)
+            {
+
+
+                  return NotFound();
+            }
+
+            PerfilComplejoViewModel perfilComplejoViewModel = new PerfilComplejoViewModel
+            {
+
+                ComplejoId = complejo.Id,
+                NombreComercial = complejo.NombreComercial,
+                Direccion = complejo.Direccion,
+                Ubicacion = complejo.Ubicacion,
+
+                LogoUrl = complejo.LogoUrl
+
+
+            };
+
+            return View("MiPerfil",perfilComplejoViewModel);
+
+
+
         }
 
         public async Task<IActionResult> ListaComplejo() 
@@ -108,6 +141,8 @@ namespace WebComplejoDeportivo_MCV.Controllers
                 complejo.Direccion = model.Direccion;
                 complejo.Ubicacion = model.Ubicacion;
                 complejo.Activo = model.Activo;
+                complejo.LogoUrl = model.LogoUrl;
+
 
 
          
@@ -123,7 +158,7 @@ namespace WebComplejoDeportivo_MCV.Controllers
 
 
 
-            return BadRequest("Index");
+            return RedirectToAction(nameof(Index));
 
 
 
@@ -132,57 +167,11 @@ namespace WebComplejoDeportivo_MCV.Controllers
            
         }
 
-        // POST: ComplejoController/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
 
  
 
-        // POST: ComplejoController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+  
 
-        // GET: ComplejoController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: ComplejoController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+    
     }
 }

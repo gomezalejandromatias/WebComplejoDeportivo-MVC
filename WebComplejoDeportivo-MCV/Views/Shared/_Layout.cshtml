@@ -191,8 +191,8 @@
                             <li class="nav-item">
                                 <a class="nav-link"
                                    asp-controller="Complejo"
-                                   asp-action="ListaComplejo">
-                                    <i class="bi bi-grid-1x2 text-primary"></i> Lista De Complejos
+                                   asp-action="VistaMiPerfil">
+                                    <i class="bi bi-grid-1x2 text-primary"></i> Perfil Complejo
                                 </a>
                             </li>
 
@@ -200,7 +200,6 @@
                         <!-- ENLACES DE USUARIOS AGREGADOS POR TU COMPAÑERO (ESTILIZADOS) -->
                         @if (User.IsInRole("Desarrollador"))
                         {
-
                             <li class="nav-item">
                                 <a class="nav-link"
                                    asp-controller="Usuario"
@@ -208,6 +207,14 @@
                                     <i class="bi bi-person-plus text-info"></i> Crear Usuario
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Complejo"
+                                   asp-action="ListaComplejo">
+                                    <i class="bi bi-grid-1x2 text-primary"></i> Lista De Complejos
+                                </a>
+                            </li>
+
 
                             <li class="nav-item">
                                 <a class="nav-link"

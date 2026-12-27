@@ -76,12 +76,7 @@ namespace WebComplejoDeportivo_MCV.Data
                 Descripcion = "Cliente que realiza reservas",
                 Activo = true
             },
-            new Rol
-            {
-                Nombre = "Desarrollador",
-                Descripcion = "Creador Del Sistema",
-                Activo = true
-            }
+       
         };
 
                 complejoDbContext.Roles.AddRange(roles);
