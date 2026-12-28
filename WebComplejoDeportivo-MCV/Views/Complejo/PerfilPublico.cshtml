@@ -1,0 +1,65 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+@model WebComplejoDeportivo_MCV.Models.ViewModels.PerfilComplejoViewModel
+
+
+
+<div class="container py-5">
+
+    <div class="card bg-dark text-white border-secondary shadow-lg mx-auto"
+         style="max-width: 650px; border-radius: 20px;">
+
+        <div class="card-body text-center p-5">
+
+            <img src="@Model.LogoUrl"
+                 alt="Logo del complejo"
+                 class="rounded-circle border border-secondary mb-4"
+                 style="width: 130px; height: 130px; object-fit: cover;" />
+
+            <h2 class="fw-bold mb-2">
+                @Model.NombreComercial
+            </h2>
+
+            <p class="text-secondary">
+                Complejo deportivo
+            </p>
+
+            <hr class="border-secondary my-4" />
+
+            <div class="mb-4">
+
+                <span class="material-symbols-outlined text-success"
+                      style="font-size: 32px;">
+                    location_on
+                </span>
+
+                <h5 class="fw-bold mt-2">Nuestra ubicación</h5>
+
+                <p class="text-light">
+                    @Model.Direccion
+                </p>
+
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Ubicacion))
+            {
+                <a href="@Model.Ubicacion"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-success px-4 py-2 rounded-pill">
+
+                    Ver ubicación en Google Maps
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -28,6 +28,15 @@ namespace WebComplejoDeportivo_MCV.Controllers
             return View(perfilComplejoViewModel);
         }
 
+        public IActionResult PerfilPublico()
+        {
+            PerfilComplejoViewModel perfilComplejoViewModel = new PerfilComplejoViewModel();
+
+            return View(perfilComplejoViewModel);
+
+
+        }
+
         [HttpGet]
         public async Task<IActionResult> VistaMiPerfil()
         {
