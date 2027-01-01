@@ -203,10 +203,6 @@
                                 </a>
                             </li>
 
-                    
-                        <!-- ENLACES DE USUARIOS AGREGADOS POR TU COMPAÑERO (ESTILIZADOS) -->
-                        @if (User.IsInRole("Desarrollador"))
-                        {
                             <li class="nav-item">
                                 <a class="nav-link"
                                    asp-controller="Usuario"
@@ -214,6 +210,10 @@
                                     <i class="bi bi-person-plus text-info"></i> Crear Usuario
                                 </a>
                             </li>
+                    
+                        <!-- ENLACES DE USUARIOS AGREGADOS POR TU COMPAÑERO (ESTILIZADOS) -->
+                        @if (User.IsInRole("Desarrollador"))
+                        {
                             <li class="nav-item">
                                 <a class="nav-link"
                                    asp-controller="Complejo"

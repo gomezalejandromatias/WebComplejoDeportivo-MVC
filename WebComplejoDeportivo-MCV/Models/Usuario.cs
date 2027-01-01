@@ -43,7 +43,7 @@ namespace WebComplejoDeportivo_MCV.Models
 
 
         // Navegación → Complejo
-        public Complejo? Complejo { get; set; }
+        public Complejo? Complejo { get; set; } = new();
 
 
         // Navegación → Rol

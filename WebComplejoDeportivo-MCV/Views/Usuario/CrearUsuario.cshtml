@@ -6,7 +6,12 @@
 
 @model WebComplejoDeportivo_MCV.Models.ViewModels.CrearUsuarioViewModel
 
-
+@if (TempData["MensajeExitoso"] != null)
+{
+    
+<div class="alert alert-info"> @TempData["MensajeExitoso"]</div>
+     
+}
 
 <div class="usuario-container">
     <div class="usuario-card">
@@ -46,6 +51,18 @@
                 <span asp-validation-for="Password"
                       class="text-danger"></span>
             </div>
+            <div class="usuario-campo">
+                <label asp-for="Password">Contraseña</label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+            <div class="usuario-campo">
+                <label asp-for="Slug">Slug Para El Complejo</label>
+                <input asp-for="Slug" />
+                <span asp-validation-for="Slug"
+                      class="text-danger"></span>
+            </div>
 
             <div class="usuario-campo">
                 <label asp-for="RolId">Rol del usuario</label>
@@ -57,12 +74,11 @@
                       class="text-danger"></span>
             </div>
 
+  
             <div class="usuario-campo">
-                <label asp-for="ComplejoId">Complejo asignado</label>
-                <select asp-for="ComplejoId"
-                        asp-items="ViewBag.Complejos">
-                    <option value="">Seleccionar Complejo</option>
-                </select>
+                <label asp-for="NombreComplejo">Nombre Del Complejo</label>
+                <input asp-for="NombreComplejo" />
+                <span asp-validation-for="NombreComplejo" class="text-bg-danger"></span>
             </div>
 
             <div class="form-check">

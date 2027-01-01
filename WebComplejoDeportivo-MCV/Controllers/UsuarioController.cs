@@ -38,7 +38,7 @@ namespace WebComplejoDeportivo_MCV.Controllers
         {
 
             ViewBag.Roles = new SelectList(_complejoDbContext.Roles,"Id", "Nombre");
-            ViewBag.Complejos = new SelectList(_complejoDbContext.Complejos, "Id", "Nombre");
+         
             
             return View("CrearUsuario");
 
@@ -100,6 +100,8 @@ namespace WebComplejoDeportivo_MCV.Controllers
             usuario.RolId = model.RolId;
             usuario.ComplejoId = model.ComplejoId;
             usuario.Activo = model.Activo;
+                usuario.Complejo.Nombre = model.NombreComplejo;
+                usuario.Complejo.Slug = model.Slug;
 
              var crear = await _usermanager.CreateAsync(usuario,model.Password);
 
@@ -130,7 +132,7 @@ namespace WebComplejoDeportivo_MCV.Controllers
                 throw;
             }
 
-
+            TempData["MensajeExitoso"] = "UsuarioCreado Exitosamente";
             return RedirectToAction("Index");
         }
 

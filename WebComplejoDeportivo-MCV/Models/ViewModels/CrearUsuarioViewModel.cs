@@ -28,6 +28,9 @@ namespace WebComplejoDeportivo_MCV.Models.ViewModels
 
         public bool Activo { get; set; } = true;
 
+        public string NombreComplejo { get; set; } = "";
+        public string Slug { get; set; } = "";
+
 
 
 

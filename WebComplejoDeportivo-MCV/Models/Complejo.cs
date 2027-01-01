@@ -30,6 +30,7 @@ namespace WebComplejoDeportivo_MCV.Models
 
         [MaxLength(500)]
         public string? LogoUrl { get; set; }
+        public string? Slug { get; set; } = string.Empty;
 
         public bool Activo { get; set; }
 
